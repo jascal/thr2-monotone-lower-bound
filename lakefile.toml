@@ -1,0 +1,12 @@
+name = "thr2_lower_bound"
+defaultTargets = ["Circuits", "Bound", "Audit"]
+
+[[lean_lib]]
+name = "Circuits"
+
+[[lean_lib]]
+name = "Bound"
+
+[[lean_lib]]
+name = "Audit"
+roots = ["Audit.Malformed"]

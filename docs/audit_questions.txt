@@ -1,0 +1,14 @@
+You are auditing a formal statement for meaning, NOT proving it. Below is a Lean 4 file (core Lean) that defines a model of monotone Boolean circuits (AND/OR gates with two operands each) and states one claim. Someone claims the proof of the claim is machine-checked; assume that, you do not need to prove anything. Your job is to find ways the DEFINITIONS or STATEMENT could fail to mean what the comments say.
+
+Intended meaning: a circuit is a finite acyclic network of AND/OR gates with fan-in 2, free fan-out, no negations, no constants, whose input wires are inputs 0..N-1; "size" = number of gates (inputs are free); "thr2P N" = at least two of the N inputs are 1; "Feasible N k" = some such circuit with at most k gates computes thr2P N. The claim says: for n >= 3, if Feasible n s then 4n <= 2s+11 and 8n+9 <= (2s+11-4n)^2, which is meant to say s >= 2n + sqrt(2n + 9/4) - 11/2.
+
+Answer each numbered question with a verdict (OK / PROBLEM / UNCLEAR), then 2-6 lines of reasoning that points at specific lines of the file. Be concrete; if you claim a problem, give a concrete circuit or an instance that exhibits it.
+1. Does Circ.Computes C P correctly say "C computes P"? Consider: valuations that satisfy the gate equations, uniqueness of the valuation, the output wire being an input or a gate, gates that are not reachable from the output.
+2. Does Circ.WF really force an acyclic circuit with every referenced gate defined (rank function, ids list, Nodup)? Can any malformed circuit satisfy WF and Computes (self-loops, reading an id that is not in ids, ids that are in the list but defined by junk)?
+3. Is thr2P correct (at least two ones among inputs 0..N-1)? Check the quantifiers and the a != b condition.
+4. Is Circ.size the right number to count (gates, not wires, not inputs)? Can a circuit cheat the count (e.g. gates outside ids that still matter, shared ids, an operand `zero`)? Do ZF and InLt rule out the cheats you can think of?
+5. Is Feasible monotone in k and does it match "there is a circuit with at most k gates"? Any off-by-one (Nat subtraction, <=, <) in the claim as stated?
+6. Algebra: from 4n <= 2s+11 and 8n+9 <= (2s+11-4n)^2, derive s >= 2n + sqrt(2n + 9/4) - 11/2 over the reals. Is the translation exact, including the case distinction on the sign of (2s+11-4n) (Nat subtraction truncates at 0)?
+7. Vacuity: is there any way the hypotheses of the claim can never be satisfied, or the claim holds trivially for a reason unrelated to circuit sizes? Exhibit a concrete small circuit for n = 3 (and say its size) that satisfies Computes, WF, ZF, InLt; then check the claim's formula for n = 3, 4, 5, 6 allows the sizes 4, 7, 10, 13 respectively (these are believed to be the true minimum sizes).
+8. Anything else that would make a careful reader say the formal statement does not match the informal one.
+End with a one-paragraph overall verdict and the three most likely failure points, ranked.

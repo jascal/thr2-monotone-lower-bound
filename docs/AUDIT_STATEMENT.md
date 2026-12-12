@@ -1,0 +1,30 @@
+# Audit of what `thr2_size_lower` / `thr2_feasible_lower` / `thr2_feasible_sq` mean (lead session, 12 Dec 2026)
+Method: read `Circuits/Defs.lean` (the model; unchanged by the formalisation) and the final statements; rebuilt the folder from scratch in a copy (clean, 9 s, 45 `#print axioms` lines, all within propext / Classical.choice / Quot.sound; grep for sorry / native_decide / admit / axiom / unsafe / opaque / implemented_by finds nothing). This is a reading by the same model family that wrote the work (tag: empirical audit, not a human check).
+
+| item | reading | verdict |
+|---|---|---|
+| `thr2P N x` | exists a != b, both < N, with x a and x b true: at least two ones among inputs 0..N-1 | correct threshold-2 |
+| `Circ` / `Gate` | ids list, `defn : Nat -> Gate` (op AND/OR, two operands `inp i`, `gate k` or `zero`), out wire | fan-in 2, free fan-out, no NOT; both operands may be the same wire (more general than needed) |
+| `Circ.WF` | ids duplicate-free; a rank function strictly decreasing along gate reads; gates read only ids in the list; out gate in ids | acyclic, closed; valuation unique |
+| `Circ.Computes C P` | WF, and for every x some valuation satisfies all gates, and every satisfying valuation has out = true iff P x | exactly "C computes P" |
+| `Circ.ZF` | no operand and no output is `zero` | no constants |
+| `Circ.InLt N` | every input read is < N | no stray inputs (harmless: stray inputs would only enlarge a circuit) |
+| `Circ.size` | length of ids | counts every gate, dead ones too (lower bound for a larger class) |
+| `Feasible N k` | some such circuit with size <= k | upper-bound predicate |
+| `thr2_size_lower` | n >= 3, C computes thr2P n, ZF, InLt n, no circuit of size C.size - 1 exists -> exists F, C.size + 2 = 2n + F and 2n <= F^2 + 7F + 10 | Nat subtraction C.size - 1 is safe (size >= 1 is proved in General: `size_pos_of_computes`) |
+| `thr2_feasible_lower` | Feasible n s -> 2n <= s + 2 and (s + 2 = 2n + F -> 2n <= F^2 + 7F + 10) | covers every circuit |
+| `thr2_feasible_sq` | Feasible n s -> 4n <= 2s + 11 and 8n + 9 <= (2s + 11 - 4n)^2 | 2F + 7 = 2s + 11 - 4n, so (2F + 7)^2 = 4F^2 + 28F + 49 >= 8n + 9 is the same as 2n <= F^2 + 7F + 10 |
+
+Non-vacuity: the same `Defs` carry kernel-checked circuits (`Feasible 2 1` in Check, `Feasible 9 21` in Upper4, `feasible_3n_minus_6` for n >= 9), so the hypotheses are satisfiable.
+Numerical consistency (own script, empirical): smallest size allowed by `thr2_feasible_sq` for n = 3..9 is 4, 6, 8, 11, 13, 15, 17, against known exact or best sizes 4, 7, 10, 13, 16, 19, 21 (never above). For large n it sits at 2n + sqrt(2n + 9/4) - 5.5 (n = 10^4: 20,136; Sergeev 2020 gives about 20,078; the 2026 upper bound 2n + sqrt(2n) + O(n^(1/3)) gives about 20,141 plus the lower-order term), so no contradiction with the literature as read.
+Real-number form: now stated and proved (`real_form/RealForm.lean`, `thr2_size_lower_real`), so the equivalence of the Nat form with the real bound is no longer a pen-and-paper step.
+What this does NOT show: that the Lean model is the only sensible reading of "monotone circuit" (it is the standard one), and it has had no independent human reading. Open: a second reader of `Defs.lean` against the intended model; the real-number form (equivalent, elementary).
+
+## Cross-vendor audit of the statement (12 Dec 2026, user-approved; neutral file `audits/model_and_claim.lean`, questions `audits/questions.txt`; no project names or paths sent)
+Two non-Anthropic models were given only the definitions (Defs.lean lines for Circ, WF, Computes, ZF, InLt, size, thr2P, plus Feasible) and the sqrt-free claim, with eight audit questions. Tag: empirical (model readings, not a human review).
+- **Grok 4.7** (`audits/audit_grok_20261212.md`, 2 turns, $0.035): marked Q1, Q2, Q6, Q8 "PROBLEM". On reading, none is a defect of the model: (Q1, Q8) `Computes` alone does not exclude extra inputs or zero wires, which `InLt` and `ZF` (conjuncts of `Feasible`) do; (Q2) `defn` is total and arbitrary off `ids`, unobservable (WF closes the listed fragment and the output); (Q6) Nat truncation is handled by the first conjunct. Its remark that the squared form and the real bound can differ by "rounding" is wrong: I checked all n < 400 and s up to 3n + 29, the Nat statement and `s >= 2n + sqrt(2n + 9/4) - 11/2` agree in every case (0 mismatches). Q3, Q4, Q5, Q7 OK; it exhibits a 4-gate circuit for n = 3 and checks 4, 7, 10, 13 are allowed.
+- **Codex (GPT)** (`audits/audit_codex_20261212.md`, script `audits/codex_check_audit.py`, run output included): all eight questions OK; same 4-gate witness checked on all 8 inputs; the claim accepts (3,4), (4,7), (5,10), (6,13); overall verdict: no meaning-level counterexample. Ranked failure points: Nat truncation, unlisted gates, duplicate ids (all handled by the definitions).
+Net: no reading under which the statement is vacuous or means something else was found by two further model families. Still missing: a human reader.
+
+## Mechanical checks of the model on concrete circuits (12 Dec 2026, closes the gap noted in the Codex report: its answers on Q1, Q2, Q4 were argued from the text only)
+`audits/mech/Malformed.lean` (core Lean, imports the model's `Defs`; each theorem kernel-checked, standard axioms, no sorry): a gate reading itself is not `WF` (`selfloop_not_wf`); a two-cycle is not `WF` (`twocycle_not_wf`); reading an unlisted id is not `WF` (`unlisted_not_wf`); a duplicated id is not `WF` (`dup_not_wf`); a `zero` operand is not `ZF` (`zero_not_zf`); an input index 3 is not `InLt 3` (`big_input_not_inlt`); an output that is a raw input does not compute thr2 on 3 inputs (`input_out_not_thr2`); and the 4-gate circuit `c3` (g0 = x0 OR x1, g1 = x0 AND x1, g2 = x2 AND g0, g3 = g1 OR g2) satisfies `WF`, `ZF`, `InLt 3`, has `size = 4` and **`Computes (thr2P 3)`** (`c3_wf`, `c3_zf`, `c3_inlt`, `c3_size`, `c3_computes`). So the model rejects the malformed shapes the audits asked about and accepts a legitimate circuit of the claimed minimum size for n = 3, which also shows the hypotheses of the main claim are satisfiable. Tag: proved (kernel-checked) for these instances.
