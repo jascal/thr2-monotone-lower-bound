@@ -5,6 +5,7 @@ import Bound.Sums
 import Bound.Count
 import Bound.General
 import Bound.Multipartite
+import Bound.GraphFunctions
 /-! Axiom check for the lower bound development: every theorem should depend only on propext, Classical.choice, Quot.sound. -/
 #print axioms Thr2Bound.count_final
 #print axioms Thr2Bound.propagate
@@ -62,3 +63,9 @@ import Bound.Multipartite
 #print axioms Thr2Bound.mfeasible_down
 #print axioms Thr2Bound.mfeasible_iff
 #print axioms Thr2Bound.multipartite_lower
+#print axioms Thr2Bound.gfeasible_perm
+#print axioms Thr2Bound.gfeasible_up_twin_last
+#print axioms Thr2Bound.gfeasible_up_vertex_last
+#print axioms Thr2Bound.gfeasible_down_last
+#print axioms Thr2Bound.gfeasible_delete
+#print axioms Thr2Bound.gfeasible_twin_iff
