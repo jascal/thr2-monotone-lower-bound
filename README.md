@@ -28,7 +28,7 @@ Differences from the paper proof: (i) Lemma 4 is proved in a stronger form; (ii)
 
 ## Not claimed
 - Exact optima: this repository contains only the bounds listed above. (Values opt(3..5) = 3n - 5 and opt(6) = 13 were kernel-checked in separate developments that are not part of this repository; opt(7) and opt(8) are not established.)
-- Tightness of the leading constant: the lower bound `2n + sqrt(2n)` and the upper bound (now also kernel-checked here, `Bound/T2Build*`) match to second order, not exactly; the upper bound's lower-order term is `O(n^(1/3))` and its optimal value is open. That the Lean gate-list emitter coincides with the Python reference implementation is empirical (differential test, 784 cases), not part of the proofs; the theorems are about the Lean construction itself.
+- Tightness of the lower-order term: the lower bound `2n + sqrt(2n) - O(1)` and the upper bound (kernel-checked here, `Bound/T2Build*`, real forms in `extras/RealUpper.lean`) agree to second order, not exactly. Within the gate-list family of the construction the remaining gap is proved to stay: `extras/FamilyFloor.lean` shows the gate count `G n Q` is at least `2n + sqrt(2n) + 3 n^(1/3) - 13` for every admissible size list `Q`, and at most `... + 88 n^(1/3)` for a suitable `Q` (a statement about that count only, not about circuits in general). Whether some other construction removes the `n^(1/3)` term is open. That the Lean gate-list emitter coincides with the Python reference implementation is empirical (differential test, 784 cases), not part of the proofs; the theorems are about the Lean construction itself.
 - Independent human review of `Circuits/Defs.lean`: not yet done (that is the point of the review request).
 
 ## Licence
