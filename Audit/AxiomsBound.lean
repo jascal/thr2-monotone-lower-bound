@@ -4,6 +4,7 @@ import Bound.Formula9
 import Bound.Sums
 import Bound.Count
 import Bound.General
+import Bound.Multipartite
 /-! Axiom check for the lower bound development: every theorem should depend only on propext, Classical.choice, Quot.sound. -/
 #print axioms Thr2Bound.count_final
 #print axioms Thr2Bound.propagate
@@ -57,3 +58,7 @@ import Bound.General
 #print axioms Thr2Bound.optVal_formula
 #print axioms Thr2Bound.optVal_lower_sq
 #print axioms Thr2Bound.C_growth_bound
+#print axioms Thr2Bound.mfeasible_up
+#print axioms Thr2Bound.mfeasible_down
+#print axioms Thr2Bound.mfeasible_iff
+#print axioms Thr2Bound.multipartite_lower
