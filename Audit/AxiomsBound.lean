@@ -12,6 +12,7 @@ import Bound.Clique
 import Bound.Grid
 import Bound.StabilityCor
 import Bound.AllN
+import Bound.CoverUpper
 /-! Axiom check for the lower bound development: every theorem should depend only on propext, Classical.choice, Quot.sound. -/
 #print axioms Thr2Bound.count_final
 #print axioms Thr2Bound.propagate
@@ -99,3 +100,6 @@ import Bound.AllN
 #print axioms Thr2Bound.feasible_grid_pad
 #print axioms Thr2Bound.upper_two_level
 #print axioms Thr2Bound.opt_two_sided
+#print axioms Thr2Bound.gfeasible_or
+#print axioms Thr2Bound.gfeasible_biclique
+#print axioms Thr2Bound.gfeasible_biclique_cover
