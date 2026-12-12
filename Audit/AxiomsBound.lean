@@ -7,6 +7,7 @@ import Bound.General
 import Bound.Multipartite
 import Bound.GraphFunctions
 import Bound.Stability
+import Bound.Amo
 /-! Axiom check for the lower bound development: every theorem should depend only on propext, Classical.choice, Quot.sound. -/
 #print axioms Thr2Bound.count_final
 #print axioms Thr2Bound.propagate
@@ -73,3 +74,10 @@ import Bound.Stability
 #print axioms Thr2Bound.count_stability
 #print axioms Thr2Bound.thr2_stability_of_ctx
 #print axioms Thr2Bound.thr2_stability
+#print axioms Amo.pairwise_len
+#print axioms Amo.seqCounter_len
+#print axioms Amo.product_len
+#print axioms Amo.product_aux
+#print axioms Amo.chen_rec
+#print axioms Amo.chen_amo
+#print axioms Amo.chen_len_eq
