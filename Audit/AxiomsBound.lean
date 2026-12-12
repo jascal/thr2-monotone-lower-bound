@@ -17,6 +17,7 @@ import Bound.Relevant
 import Bound.AmoUp
 import Bound.AmoCheck
 import Bound.AmoMultipartite
+import Bound.AmoLower
 /-! Axiom check for the lower bound development: every theorem should depend only on propext, Classical.choice, Quot.sound. -/
 #print axioms Thr2Bound.count_final
 #print axioms Thr2Bound.propagate
@@ -121,3 +122,9 @@ import Bound.AmoMultipartite
 #print axioms Amo.Multipartite.counter_iff
 #print axioms Amo.Multipartite.exact_counts
 #print axioms Amo.multipartite_amo
+#print axioms Amo.amo_lower
+#print axioms Amo.generalized_lower
+#print axioms Amo.regular_bound
+#print axioms Amo.linear_bound
+#print axioms Amo.regular_or_reduce
+#print axioms Amo.edge_distinct
