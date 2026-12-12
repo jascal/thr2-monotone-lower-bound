@@ -9,6 +9,7 @@ import Bound.GraphFunctions
 import Bound.Stability
 import Bound.Amo
 import Bound.Clique
+import Bound.Grid
 /-! Axiom check for the lower bound development: every theorem should depend only on propext, Classical.choice, Quot.sound. -/
 #print axioms Thr2Bound.count_final
 #print axioms Thr2Bound.propagate
@@ -84,3 +85,6 @@ import Bound.Clique
 #print axioms Amo.chen_len_eq
 #print axioms Thr2Bound.clique_transfer
 #print axioms Thr2Bound.clique_transfer_lower
+#print axioms Thr2Bound.feasible_grid
+#print axioms Thr2Bound.grid_upper
+#print axioms Thr2Bound.grid_upper_fourth
