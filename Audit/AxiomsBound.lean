@@ -8,6 +8,7 @@ import Bound.Multipartite
 import Bound.GraphFunctions
 import Bound.Stability
 import Bound.Amo
+import Bound.Clique
 /-! Axiom check for the lower bound development: every theorem should depend only on propext, Classical.choice, Quot.sound. -/
 #print axioms Thr2Bound.count_final
 #print axioms Thr2Bound.propagate
@@ -81,3 +82,5 @@ import Bound.Amo
 #print axioms Amo.chen_rec
 #print axioms Amo.chen_amo
 #print axioms Amo.chen_len_eq
+#print axioms Thr2Bound.clique_transfer
+#print axioms Thr2Bound.clique_transfer_lower
