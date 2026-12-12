@@ -15,6 +15,7 @@ import Bound.AllN
 import Bound.CoverUpper
 import Bound.Relevant
 import Bound.AmoUp
+import Bound.AmoCheck
 /-! Axiom check for the lower bound development: every theorem should depend only on propext, Classical.choice, Quot.sound. -/
 #print axioms Thr2Bound.count_final
 #print axioms Thr2Bound.propagate
@@ -113,3 +114,5 @@ import Bound.AmoUp
 #print axioms Amo.product_up
 #print axioms Amo.chen_up
 #print axioms Amo.up_pair_conflict
+#print axioms Amo.propagate_sound
+#print axioms Amo.checkEnc_sound
