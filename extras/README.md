@@ -13,3 +13,5 @@ Kernel-checked at Lean v4.36.0 with a matching Mathlib; every theorem below uses
 To compile one file: put the oleans of this repository (`build/`, from `./build.sh`) and your Mathlib on `LEAN_PATH`, then `lean extras/<file>.lean`
 (for example inside a Lake project that requires Mathlib: `LEAN_PATH=/path/to/this/repo/build lake env lean /path/to/this/repo/extras/RealUpper.lean`; `lake env` keeps the `LEAN_PATH` it is given and appends its own).
 The core development does not depend on this folder.
+
+`dp/` (computations, not proofs): `nested_dp.cpp` (exact minimum of `Nc ch n false` over all choice tables and of `G n Q` over all `Q`, n up to 10^6), `nested_indep.py` and `validate.py` (independent re-costing and validation), `closure.py` and `closure_400.csv` (closure of the best known sizes under the step theorems for n <= 400), `gen_lean.py` (emits `Bound/T2Dp.lean`).

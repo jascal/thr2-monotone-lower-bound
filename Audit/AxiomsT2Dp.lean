@@ -1,0 +1,32 @@
+import Bound.T2Dp
+open T2Build
+#print axioms feasible_256_558
+#print axioms feasible_257_560
+#print axioms feasible_258_562
+#print axioms feasible_259_564
+#print axioms feasible_260_566
+#print axioms feasible_261_568
+#print axioms feasible_280_608
+#print axioms feasible_299_648
+#print axioms feasible_300_650
+#print axioms feasible_313_677
+#print axioms feasible_314_679
+#print axioms feasible_315_681
+#print axioms feasible_316_683
+#print axioms feasible_317_685
+#print axioms feasible_318_687
+#print axioms feasible_340_733
+#print axioms feasible_379_814
+#print axioms feasible_380_816
+#print axioms feasible_381_818
+#print axioms feasible_382_820
+#print axioms feasible_383_822
+#print axioms feasible_384_824
+#print axioms feasible_389_835
+#print axioms feasible_390_837
+#print axioms feasible_391_839
+#print axioms feasible_392_841
+#print axioms feasible_393_843
+#print axioms feasible_394_845
+#print axioms nested_new_400
+#print axioms paperG_261
