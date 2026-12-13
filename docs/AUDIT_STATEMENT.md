@@ -1,5 +1,5 @@
 # Audit of what `thr2_size_lower` / `thr2_feasible_lower` / `thr2_feasible_sq` mean (lead session, 12 Dec 2026)
-Method: read `Circuits/Defs.lean` (the model; unchanged by the formalisation) and the final statements; rebuilt the folder from scratch in a copy (clean, 9 s, 45 `#print axioms` lines, all within propext / Classical.choice / Quot.sound; grep for sorry / native_decide / admit / axiom / unsafe / opaque / implemented_by finds nothing). This is a reading by the same model family that wrote the work (tag: empirical audit, not a human check).
+Method: read `Circuits/Defs.lean` (the model; unchanged by the formalisation) and the final statements; rebuilt the folder from scratch in a copy (clean, 9 s, 45 `#print axioms` lines, all within propext / Classical.choice / Quot.sound; grep for sorry / native_decide / admit / axiom / unsafe / opaque / implemented_by finds nothing in the built modules; the display file `docs/model_and_claim.lean` is not built and holds one deliberate `sorry`, the unproved `main_claim` stub). This is a reading by the same model family that wrote the work (tag: empirical audit, not a human check).
 
 | item | reading | verdict |
 |---|---|---|
